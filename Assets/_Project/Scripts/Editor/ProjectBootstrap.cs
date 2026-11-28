@@ -40,7 +40,7 @@ namespace MagicLibrary.EditorTools
 
         private static void EnsureDirectory(string path)
         {
-            Directory.CreateDirectory(Path.GetFullPath(path));
+            Directory.CreateDirectory(Path.Combine(Directory.GetParent(Application.dataPath).FullName, path));
         }
 
         private static void CreateInitialScene()
