@@ -85,11 +85,11 @@ function Ensure-Editor {
   }
   return $editor
 }
-function Invoke-Editor([string]$editor,[string[]]$args,[string]$logName) {
+function Invoke-Editor([string]$editor,[string[]]$commandArgs,[string]$logName) {
   Ensure-Logs
   $log = Join-Path $script:Logs $logName
   Step "Executing Unity batch operation: $logName"
-  & $editor @args -logFile $log
+  & $editor @commandArgs -logFile $log
   if ($LASTEXITCODE -ne 0) { Fail "Unity returned code $LASTEXITCODE" "Inspect $log; close open Editor, check license and C# errors" }
   if (-not (Test-Path $log)) { Fail 'Unity log was not written' 'Check Unity startup and filesystem access' }
 }
