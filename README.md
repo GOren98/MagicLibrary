@@ -4,7 +4,7 @@ Unity 6.3 LTS based single-player idle card game, Android-first.
 
 ## Windows quick start
 
-After cloning the repository and checking out the working feature branch:
+After cloning the repository and checking out the working feature branch (or extracting the repository ZIP and letting setup clone into HOME/MagicLibrary):
 
 ```powershell
 powershell -NoProfile -ExecutionPolicy Bypass -File .\setup.ps1
