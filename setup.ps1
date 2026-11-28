@@ -1,5 +1,5 @@
 #requires -Version 5.1
-param([switch]$SkipEditorInstall,[switch]$SkipInitialize)
+param([switch]$SkipEditorInstall,[switch]$SkipInitialize,[string]$CloneDirectory = '',[string]$Branch = 'main')
 . (Join-Path $PSScriptRoot 'Scripts\common.ps1')
 try {
   Check-Windows
@@ -8,7 +8,19 @@ try {
   Ensure-Hub
   Install-Tool 'unity' 'Unity.CLI'
   if (-not (Test-Path (Join-Path $script:Root '.git'))) {
-    Fail 'setup.ps1 must run from a cloned repository' 'Clone https://github.com/GOren98/MagicLibrary.git then execute setup.ps1 in that directory'
+    $target = Join-Path $HOME 'MagicLibrary'
+    if ($CloneDirectory) { $target = [IO.Path]::GetFullPath($CloneDirectory) }
+    if (Test-Path $target) {
+      if (@(Get-ChildItem -Force $target).Count -gt 0) {
+        Fail "Clone destination $target is not empty" 'Choose an empty -CloneDirectory or launch setup.ps1 from existing Git clone'
+      }
+    }
+    Step "Cloning $Branch into $target"
+    & git clone --branch $Branch --single-branch $script:Repo $target
+    if ($LASTEXITCODE -ne 0) { Fail 'Git clone failed' 'Check network and branch; rerun setup.ps1' }
+    & (Join-Path $target 'setup.ps1') -SkipEditorInstall:$SkipEditorInstall -SkipInitialize:$SkipInitialize
+    if ($LASTEXITCODE -ne 0) { Fail 'Cloned project setup failed' 'Inspect target AutomationLogs and setup output' }
+    exit 0
   }
   Assert-Project
   if ($SkipEditorInstall) { $editor = Get-Editor }
