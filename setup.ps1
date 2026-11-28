@@ -18,4 +18,4 @@ try {
     Invoke-Editor $editor @('-batchmode','-nographics','-quit','-projectPath',$script:Root,'-accept-apiupdate','-executeMethod','MagicLibrary.EditorTools.ProjectBootstrap.EnsureProject') 'bootstrap.log'
   }
   Step 'Setup finished. Sign-in and license activation may require interactive approval.'
-} catch { Write-Error $_; exit 1 }
+} catch { Collect-Diagnostics; Write-Error $_; exit 1 }
