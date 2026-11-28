@@ -57,14 +57,17 @@ function Get-Editor {
   }
   return $null
 }
-function Ensure-Editor {
+function Ensure-Editor([switch]$AcceptEula) {
   Assert-Project
+  if (-not $AcceptEula -and -not (Get-Editor)) {
+    Fail 'Android module license acceptance is required' 'Review module licenses, then rerun setup.ps1 -AcceptEula if you agree'
+  }
   $editor = Get-Editor
   $cli = Get-Command unity -ErrorAction SilentlyContinue
   $hub = Get-Hub
   if (-not $editor) {
     Step "Installing Unity $script:Version and Android modules"
-    if ($cli) { & unity install $script:Version --module android --child-modules }
+    if ($cli) { & unity install $script:Version --module android --child-modules --accept-eula }
     elseif ($hub) { & $hub -- --headless install --version $script:Version --module android --childModules }
     else { Fail 'No installer CLI' 'Run setup.ps1 to install Unity CLI / Hub' }
     if ($LASTEXITCODE -ne 0) { Fail 'Unity Editor installation failed' 'Check Unity login, license, disk space and installer logs' }
@@ -75,7 +78,8 @@ function Ensure-Editor {
   $missing = @(@('SDK','NDK','OpenJDK') | Where-Object { -not (Test-Path (Join-Path $android $_)) })
   if ($missing.Count -gt 0) {
     Step 'Installing missing Android child modules'
-    if ($cli) { & unity install-modules --editor-version $script:Version --module android --child-modules }
+    if (-not $AcceptEula) { Fail 'Android module license acceptance is required' 'Review module licenses, then rerun setup.ps1 -AcceptEula if you agree' }
+    if ($cli) { & unity install-modules --editor-version $script:Version --module android --child-modules --accept-eula }
     elseif ($hub) { & $hub -- --headless install-modules --version $script:Version --module android --childModules }
     else { Fail 'Module installer missing' 'Install Unity CLI with winget' }
     if ($LASTEXITCODE -ne 0) { Fail 'Android module installation failed' 'Check Hub authentication, network and logs' }
