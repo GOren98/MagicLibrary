@@ -1,16 +1,19 @@
 # TEST_REPORT
 
-2026-11-28
+Date: 2026-11-28
 
-## Source inspection / static checks
-- Repository was empty before initialization.
-- Added 3 NUnit EditMode test cases for empty state, duplicate archive ID and invalid parent archive reference.
+## Static checks / source review
+- Windows PowerShell scripts and Unity editor source authored and committed through GitHub.
+- Unity 6000.3.20f1 release verified against Unity's release page.
+- Unity CLI installation/module commands checked against official documentation.
+- Editor batch mode and test runner invocation patterns checked against Unity documentation.
 
-## Not executed
-- Unity Editor launch/import: NOT RUN (editor unavailable).
-- Unity C# compilation: NOT RUN.
-- EditMode NUnit tests: NOT RUN.
-- PlayMode tests: NOT RUN.
-- Android build: NOT RUN.
+## Automated tests
+- 3 EditMode tests authored, NOT RUN.
+- 1 PlayMode test authored, NOT RUN.
+- Project import/compilation: NOT RUN (no Windows Unity Editor execution available).
+- Actual Windows bootstrap: NOT RUN.
+- Android APK build: NOT RUN.
 
-No tests are reported as passed.
+## Gating
+No runtime tests are marked passed. Review AutomationLogs after first Windows execution.
