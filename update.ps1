@@ -30,4 +30,4 @@ try {
     & (Join-Path $where 'setup.ps1')
     if ($LASTEXITCODE -ne 0) { Fail 'Project initialization failed' 'See setup output and AutomationLogs' }
   }
-} catch { Write-Error $_; exit 1 }
+} catch { Collect-Diagnostics; Write-Error $_; exit 1 }
