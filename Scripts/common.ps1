@@ -98,3 +98,20 @@ function Assert-Clean([string]$where) {
   if ($LASTEXITCODE -ne 0) { Fail 'git status failed' 'Check repository and Git installation' }
   if ($changes.Count -gt 0) { Fail 'Uncommitted changes detected' 'Commit or stash local changes; no force reset will run' }
 }
+
+function Collect-Diagnostics {
+  try {
+    Ensure-Logs
+    $hubLogs = Join-Path $env:APPDATA 'UnityHub\logs'
+    $editorLog = Join-Path $env:LOCALAPPDATA 'Unity\Editor\Editor.log'
+    if (Test-Path $editorLog) { Copy-Item $editorLog (Join-Path $script:Logs 'Editor.latest.log') -Force -ErrorAction SilentlyContinue }
+    if (Test-Path $hubLogs) {
+      $dest = Join-Path $script:Logs 'UnityHub'
+      New-Item -ItemType Directory -Path $dest -Force | Out-Null
+      Get-ChildItem $hubLogs -File -ErrorAction SilentlyContinue | Sort-Object LastWriteTime -Descending |
+        Select-Object -First 5 | ForEach-Object {
+          Copy-Item $_.FullName (Join-Path $dest $_.Name) -Force -ErrorAction SilentlyContinue
+        }
+    }
+  } catch { Write-Warning "Unable to collect additional logs: $_" }
+}
