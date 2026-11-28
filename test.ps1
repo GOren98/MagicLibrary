@@ -23,4 +23,4 @@ try {
     if ($fail -gt 0) { Fail "$m tests failed" "Inspect $result" }
   }
   Step 'Requested tests passed'
-} catch { Write-Error $_; exit 1 }
+} catch { Collect-Diagnostics; Write-Error $_; exit 1 }
