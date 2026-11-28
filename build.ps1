@@ -14,4 +14,4 @@ try {
   Invoke-Editor $editor @('-batchmode','-nographics','-quit','-projectPath',$script:Root,'-buildTarget','Android','-executeMethod','MagicLibrary.EditorTools.AndroidBuild.Build') 'android-build.log'
   if (-not (Test-Path $apk)) { Fail 'No APK after build' 'Inspect android-build.log and Android build report' }
   Step "APK ready: $apk"
-} catch { Write-Error $_; exit 1 }
+} catch { Collect-Diagnostics; Write-Error $_; exit 1 }
