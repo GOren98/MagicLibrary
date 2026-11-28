@@ -7,4 +7,4 @@ try {
   if (-not $editor) { Fail 'Unity Editor unavailable' 'Run setup.ps1' }
   Step 'Opening Editor; close it before batch tests or builds'
   Start-Process -FilePath $editor -ArgumentList @('-projectPath',('"' + $script:Root + '"'))
-} catch { Write-Error $_; exit 1 }
+} catch { Collect-Diagnostics; Write-Error $_; exit 1 }
