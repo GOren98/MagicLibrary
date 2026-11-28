@@ -26,10 +26,13 @@ function Get-Hub {
 }
 function Ensure-Hub {
   if (Get-Hub) { return }
+  if (Get-AppxPackage -Name '*UnityHub*' -ErrorAction SilentlyContinue) { return }
   if (-not (Get-Command winget -ErrorAction SilentlyContinue)) { Fail 'winget unavailable' 'Install Windows App Installer' }
   & winget install --id Unity.UnityHub --exact --accept-package-agreements --accept-source-agreements
   if ($LASTEXITCODE -ne 0) { Fail 'Unity Hub installation failed' 'Install Hub from official Unity site and retry' }
-  if (-not (Get-Hub)) { Fail 'Unity Hub not detected after installation' 'Restart terminal or install Hub in default directory' }
+  if (-not (Get-Hub) -and -not (Get-AppxPackage -Name '*UnityHub*' -ErrorAction SilentlyContinue)) {
+    Fail 'Unity Hub not detected after installation' 'Restart terminal or install Unity Hub manually'
+  }
 }
 function Assert-Project {
   $file = Join-Path $script:Root 'ProjectSettings\ProjectVersion.txt'
@@ -41,7 +44,7 @@ function Assert-Project {
 }
 function Get-Editor {
   if ($env:UNITY_EDITOR_PATH) {
-    if (Test-Path $env:UNITY_EDITOR_PATH) { return (Resolve-Path $env:UNITY_EDITOR_PATH).Path }
+    if ((Test-Path $env:UNITY_EDITOR_PATH) -and ((Split-Path $env:UNITY_EDITOR_PATH -Leaf) -ieq 'Unity.exe')) { return (Resolve-Path $env:UNITY_EDITOR_PATH).Path }
     Fail 'UNITY_EDITOR_PATH invalid' 'Set full path to Unity.exe'
   }
   $bases = @($env:ProgramFiles,[Environment]::GetFolderPath('ProgramFilesX86'),$env:LOCALAPPDATA)
