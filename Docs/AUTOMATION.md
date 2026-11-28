@@ -46,3 +46,7 @@ If custom Unity install path, set UNITY_EDITOR_PATH to full path of Unity.exe.
 - Batch mode failure: inspect AutomationLogs/bootstrap.log, *-test.log, android-build.log.
 - Package import failure: use Unity Package Manager error details and update manifest in reviewed Git commit.
 - Android module errors: install Android Build Support + child SDK/NDK/OpenJDK modules with Hub, rerun setup.
+
+## Unity module licenses
+
+The Unity CLI requires explicit acceptance of third-party Android module licenses. Review the terms before opting in. If you agree, run `powershell -NoProfile -ExecutionPolicy Bypass -File .\setup.ps1 -AcceptEula`. This forwards `--accept-eula` to both Unity CLI editor and module installations. Running without `-AcceptEula` deliberately stops with instructions rather than accepting legal terms silently.
