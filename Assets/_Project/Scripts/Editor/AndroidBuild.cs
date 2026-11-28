@@ -19,7 +19,7 @@ namespace MagicLibrary.EditorTools
             PlayerSettings.SetScriptingBackend(NamedBuildTarget.Android, ScriptingImplementation.IL2CPP);
             PlayerSettings.Android.targetArchitectures = AndroidArchitecture.ARM64;
             EditorUserBuildSettings.buildAppBundle = false;
-            var destination = Path.GetFullPath("Builds/Android/MagicLibrary.apk");
+            var destination = Path.Combine(Directory.GetParent(Application.dataPath).FullName, "Builds/Android/MagicLibrary.apk");
             Directory.CreateDirectory(Path.GetDirectoryName(destination));
             var options = new BuildPlayerOptions
             {
