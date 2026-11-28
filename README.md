@@ -1,10 +1,19 @@
 # MagicLibrary
 
-Unity 6.3 LTS 기반 싱글플레이 모바일 방치형 카드 게임 개발 저장소입니다.
+Unity 6.3 LTS based single-player idle card game, Android-first.
 
-> 초기화 상태: 실제 Unity Editor 생성 및 실행 검증은 아직 수행되지 않았습니다.
+## Windows quick start
 
-- 기본 브랜치: `main`
-- 기능 개발은 작업 브랜치와 Pull Request를 통해 진행합니다.
-- 개발 현황은 `Docs/DEVELOPMENT_STATUS.md`에서 관리합니다.
-- 공식 규칙 원문 `MagicLibrary_Development.md`는 아직 저장소에 등록되지 않았습니다.
+After cloning the repository and checking out the working feature branch (or extracting the repository ZIP and letting setup clone into HOME/MagicLibrary):
+
+```powershell
+powershell -NoProfile -ExecutionPolicy Bypass -File .\setup.ps1
+powershell -NoProfile -ExecutionPolicy Bypass -File .\test.ps1
+powershell -NoProfile -ExecutionPolicy Bypass -File .\build.ps1
+powershell -NoProfile -ExecutionPolicy Bypass -File .\run.ps1
+```
+
+Run `update.ps1 -Branch main` for fast-forward-only sync after integration.
+See `Docs/AUTOMATION.md` for full instructions, prerequisites and troubleshooting.
+
+**Status:** Bootstrap scripts and Editor source have been committed, but Windows setup, Unity import, test execution and Android build remain unverified until executed on a Windows Unity installation. The official game specification `MagicLibrary_Development.md` is not yet present.
